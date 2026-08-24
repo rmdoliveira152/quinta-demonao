@@ -1,4 +1,4 @@
-const CACHE_NAME = "quinta-demonao-v4";
+const CACHE_NAME = "quinta-demonao-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
