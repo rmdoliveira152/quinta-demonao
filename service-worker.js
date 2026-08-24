@@ -1,4 +1,4 @@
-const CACHE_NAME = "quinta-demonao-v2";
+const CACHE_NAME = "quinta-demonao-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,17 @@ const CORE_ASSETS = [
   "./assets/icon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/oleiros-paisagem.jpg"
+  "./assets/oleiros-paisagem.jpg",
+  "./assets/passadicos-orvalho.webp",
+  "./assets/praia-acude-pinto.webp",
+  "./assets/praia-alvaro.webp",
+  "./assets/praia-cambas.webp",
+  "./assets/aldeia-alvaro.webp",
+  "./assets/oleiros-vila.webp",
+  "./assets/galeria-orvalho-serra.webp",
+  "./assets/galeria-orvalho-aldeia.webp",
+  "./assets/galeria-alvaro-rio.webp",
+  "./assets/galeria-igreja-matriz.webp"
 ];
 
 self.addEventListener("install", (event) => {

@@ -114,9 +114,40 @@
     .territory { background: var(--white); }
     .territory-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: start; }
     .experiences { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .experience { min-height: 190px; padding: 26px; background: var(--paper); }
+    .experience { min-height: 190px; background: var(--paper); }
+    .experience-button { width: 100%; min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; padding: 26px; color: inherit; border: 0; background: transparent; text-align: left; cursor: pointer; }
+    .experience-button:hover, .experience-button:focus-visible { color: var(--white); background: var(--forest); outline-offset: -4px; }
     .experience strong { display: block; color: var(--forest); font-size: 1.28rem; }
-    .experience p { margin: 10px 0 0; color: var(--muted); font-family: Arial, sans-serif; font-size: 0.9rem; }
+    .experience-description { display: block; margin: 10px 0 0; color: var(--muted); font-family: Arial, sans-serif; font-size: 0.9rem; }
+    .experience-button:hover strong, .experience-button:focus-visible strong { color: #f5cf7a; }
+    .experience-button:hover .experience-description, .experience-button:focus-visible .experience-description { color: rgba(255,255,255,0.8); }
+    .experience-action { margin-top: auto; padding-top: 18px; color: var(--brick); font: 700 0.72rem/1.2 Arial, sans-serif; letter-spacing: 0.07em; text-transform: uppercase; }
+    .experience-button:hover .experience-action, .experience-button:focus-visible .experience-action { color: var(--white); }
+    .gallery-dialog { width: min(1120px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; color: var(--ink); border: 0; background: var(--paper); box-shadow: 0 24px 80px rgba(8,24,17,0.42); }
+    .gallery-dialog::backdrop { background: rgba(8,24,17,0.82); backdrop-filter: blur(4px); }
+    .gallery-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; min-height: min(700px, calc(100dvh - 32px)); }
+    .gallery-main { min-width: 0; display: flex; flex-direction: column; background: var(--forest-deep); }
+    .gallery-header { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 28px; color: var(--white); }
+    .gallery-header .section-label { margin: 0 0 4px; color: #f5cf7a; }
+    .gallery-title { margin: 0; color: var(--white); font-size: 1.8rem; font-weight: 400; line-height: 1.1; }
+    .gallery-close, .gallery-arrow { display: inline-grid; place-items: center; flex: 0 0 auto; padding: 0; color: var(--white); border: 1px solid rgba(255,255,255,0.5); background: rgba(16,38,29,0.6); cursor: pointer; }
+    .gallery-close { width: 44px; height: 44px; font: 2rem/1 Arial, sans-serif; }
+    .gallery-stage { min-height: 0; flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; }
+    .gallery-image-wrap { min-width: 0; height: min(500px, calc(100dvh - 230px)); display: grid; place-items: center; overflow: hidden; }
+    .gallery-image { width: 100%; height: 100%; object-fit: contain; }
+    .gallery-arrow { width: 44px; height: 56px; margin: 6px; font: 2rem/1 Georgia, serif; }
+    .gallery-close:hover, .gallery-close:focus-visible, .gallery-arrow:hover, .gallery-arrow:focus-visible { color: var(--forest-deep); border-color: #f5cf7a; background: #f5cf7a; }
+    .gallery-caption { min-height: 96px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: 20px 28px; color: var(--white); border-top: 1px solid rgba(255,255,255,0.18); }
+    .gallery-count { color: #f5cf7a; font: 700 0.76rem/1.5 Arial, sans-serif; }
+    .gallery-caption p { margin: 0; font-size: 1rem; line-height: 1.4; }
+    .gallery-credit { display: block; margin-top: 6px; color: rgba(255,255,255,0.65); font: 0.7rem/1.4 Arial, sans-serif; }
+    .gallery-credit a { text-underline-offset: 3px; }
+    .gallery-thumbnails { display: flex; flex-direction: column; gap: 12px; padding: 92px 16px 16px; overflow-y: auto; border-left: 1px solid var(--line); background: var(--paper); }
+    .gallery-thumb { width: 100%; padding: 0; color: var(--forest); border: 2px solid transparent; background: transparent; cursor: pointer; text-align: left; }
+    .gallery-thumb img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .gallery-thumb span { display: block; padding-top: 5px; font: 700 0.7rem/1.3 Arial, sans-serif; }
+    .gallery-thumb[aria-current="true"] { border-color: var(--brick); }
+    .gallery-thumb[aria-current="true"] span { padding-inline: 5px; color: var(--brick); }
     .places { padding-top: 0; background: var(--white); }
     .place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
     .place-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
@@ -229,6 +260,9 @@
       .useful-header { display: block; }
       .useful-header .section-copy { margin-top: 24px; }
       .section { padding: 72px 0; }
+      .gallery-layout { grid-template-columns: 1fr; }
+      .gallery-thumbnails { flex-direction: row; padding: 12px; border-top: 1px solid var(--line); border-left: 0; overflow-x: auto; }
+      .gallery-thumb { flex: 0 0 150px; }
     }
     @media (max-width: 520px) {
       .shell { width: min(100% - 28px, 1180px); }
@@ -240,11 +274,24 @@
       .footer-layout { flex-direction: column; }
       .photo-credit { right: 10px; bottom: 8px; max-width: 80%; text-align: right; }
       #tourism-map { min-height: 420px; }
+      .gallery-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
+      .gallery-layout { height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr) 124px; }
+      .gallery-main { min-height: 0; }
+      .gallery-header { min-height: 78px; padding: 16px; }
+      .gallery-title { font-size: 1.45rem; }
+      .gallery-stage { grid-template-columns: 46px minmax(0, 1fr) 46px; }
+      .gallery-image-wrap { height: auto; min-height: 0; align-self: stretch; }
+      .gallery-arrow { width: 38px; height: 48px; margin: 4px; }
+      .gallery-caption { min-height: 108px; padding: 16px; }
+      .gallery-thumbnails { padding: 8px; }
+      .gallery-thumb { flex-basis: 108px; }
+      .gallery-thumb img { height: 78px; }
+      .gallery-thumb span { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" aria-label="Cabeçalho do site">
     <nav class="nav shell" aria-label="Navegação principal">
       <a class="brand" href="#inicio">Quinta Demonão</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
@@ -322,10 +369,10 @@
           <p class="section-copy">Entre a serra do Muradal, vales, ribeiras e aldeias, o concelho convida a alternar caminhadas, mergulhos e visitas demoradas ao património local.</p>
         </div>
         <div class="experiences">
-          <article class="experience"><strong>Serra e cascatas</strong><p>O Orvalho reúne passadiços, a Fraga de Água d’Alta e o miradouro do Cabeço Mosqueiro.</p></article>
-          <article class="experience"><strong>Praias fluviais</strong><p>Zonas balneares e açudes para descobrir nos meses quentes, sempre com condições a confirmar.</p></article>
-          <article class="experience"><strong>Aldeias</strong><p>Álvaro, junto ao Zêzere, e os núcleos rurais preservam diferentes paisagens e memórias.</p></article>
-          <article class="experience"><strong>Vila de Oleiros</strong><p>Igreja Matriz, Igreja da Misericórdia, ribeira e um percurso pedestre até à praia fluvial.</p></article>
+          <article class="experience"><button class="experience-button" type="button" data-gallery="serra" aria-haspopup="dialog"><strong>Serra e cascatas</strong><span class="experience-description">O Orvalho reúne passadiços, a Fraga de Água d’Alta e o miradouro do Cabeço Mosqueiro.</span><span class="experience-action">Ver galeria →</span></button></article>
+          <article class="experience"><button class="experience-button" type="button" data-gallery="praias" aria-haspopup="dialog"><strong>Praias fluviais</strong><span class="experience-description">Zonas balneares e açudes para descobrir nos meses quentes, sempre com condições a confirmar.</span><span class="experience-action">Ver galeria →</span></button></article>
+          <article class="experience"><button class="experience-button" type="button" data-gallery="aldeias" aria-haspopup="dialog"><strong>Aldeias</strong><span class="experience-description">Álvaro, junto ao Zêzere, e os núcleos rurais preservam diferentes paisagens e memórias.</span><span class="experience-action">Ver galeria →</span></button></article>
+          <article class="experience"><button class="experience-button" type="button" data-gallery="vila" aria-haspopup="dialog"><strong>Vila de Oleiros</strong><span class="experience-description">Igreja Matriz, Igreja da Misericórdia, ribeira e um percurso pedestre até à praia fluvial.</span><span class="experience-action">Ver galeria →</span></button></article>
         </div>
       </div>
     </section>
@@ -584,6 +631,27 @@
     </section>
   </main>
 
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-title">
+    <div class="gallery-layout">
+      <div class="gallery-main">
+        <header class="gallery-header" aria-label="Cabeçalho da galeria">
+          <div><p class="section-label">Galeria fotográfica</p><h2 class="gallery-title" id="gallery-title">Fotografias de Oleiros</h2></div>
+          <button class="gallery-close" type="button" aria-label="Fechar galeria">×</button>
+        </header>
+        <div class="gallery-stage">
+          <button class="gallery-arrow gallery-previous" type="button" aria-label="Fotografia anterior">‹</button>
+          <div class="gallery-image-wrap"><img class="gallery-image" src="assets/passadicos-orvalho.webp" alt="" width="800" height="534"></div>
+          <button class="gallery-arrow gallery-next" type="button" aria-label="Fotografia seguinte">›</button>
+        </div>
+        <div class="gallery-caption" aria-live="polite">
+          <span class="gallery-count"></span>
+          <p><span class="gallery-description"></span><small class="gallery-credit"></small></p>
+        </div>
+      </div>
+      <div class="gallery-thumbnails" role="group" aria-label="Fotografias da galeria"></div>
+    </div>
+  </dialog>
+
   <footer>
     <div class="footer-layout shell">
       <p><strong>Quinta Demonão</strong><br>Rouco de Cima, Oleiros, Portugal</p>
@@ -614,6 +682,121 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
+    });
+
+    const galleryDialog = document.querySelector("#gallery-dialog");
+    const galleryTitle = galleryDialog.querySelector("#gallery-title");
+    const galleryImage = galleryDialog.querySelector(".gallery-image");
+    const galleryDescription = galleryDialog.querySelector(".gallery-description");
+    const galleryCredit = galleryDialog.querySelector(".gallery-credit");
+    const galleryCount = galleryDialog.querySelector(".gallery-count");
+    const galleryThumbnails = galleryDialog.querySelector(".gallery-thumbnails");
+    let activeGallery = [];
+    let activeImageIndex = 0;
+    let galleryTrigger = null;
+
+    const galleries = {
+      serra: {
+        title: "Serra e cascatas",
+        photos: [
+          { src: "assets/passadicos-orvalho.webp", small: "assets/passadicos-orvalho-400.webp", alt: "Trilho rochoso nos Passadiços do Orvalho", caption: "Passadiços do Orvalho", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Passadi%C3%A7os_do_Orvalho_-_Portugal_(52800839715).jpg" },
+          { src: "assets/galeria-orvalho-serra.webp", small: "assets/galeria-orvalho-serra-400.webp", alt: "Vista ampla das serras nos arredores do Orvalho", caption: "Serra vista dos arredores do Orvalho", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://www.flickr.com/photos/vitor107/52799878172/" },
+          { src: "assets/oleiros-paisagem.jpg", small: "assets/oleiros-paisagem.jpg", alt: "Paisagem verde ao longo do Trilho do Callum", caption: "Paisagem do Trilho do Callum", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Trilho_do_Callum_-_Oleiros_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_(53955581951).jpg" }
+        ]
+      },
+      praias: {
+        title: "Praias fluviais",
+        photos: [
+          { src: "assets/praia-acude-pinto.webp", small: "assets/praia-acude-pinto-400.webp", alt: "Piscinas, relvado e zona de apoio da Praia Fluvial do Açude Pinto", caption: "Praia Fluvial do Açude Pinto", credit: "Município de Oleiros", url: "https://cm-oleiros.pt/locais-visitar/praias-fluviais/" },
+          { src: "assets/praia-alvaro.webp", small: "assets/praia-alvaro-400.webp", alt: "Piscinas flutuantes da Praia Fluvial de Álvaro no rio Zêzere", caption: "Praia Fluvial de Álvaro", credit: "Município de Oleiros", url: "https://cm-oleiros.pt/locais-visitar/praias-fluviais/" },
+          { src: "assets/praia-cambas.webp", small: "assets/praia-cambas-400.webp", alt: "Margem arborizada da Praia Fluvial de Cambas", caption: "Praia Fluvial de Cambas", credit: "Município de Oleiros", url: "https://cm-oleiros.pt/locais-visitar/praias-fluviais/" }
+        ]
+      },
+      aldeias: {
+        title: "Aldeias",
+        photos: [
+          { src: "assets/aldeia-alvaro.webp", small: "assets/aldeia-alvaro-400.webp", alt: "Vista aérea da aldeia de Álvaro junto ao rio Zêzere", caption: "Álvaro sobre o Zêzere", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:%C3%81lvaro_-_Portugal_(52826698781).jpg" },
+          { src: "assets/galeria-orvalho-aldeia.webp", small: "assets/galeria-orvalho-aldeia-400.webp", alt: "Casario e igreja na aldeia do Orvalho", caption: "Casario da aldeia do Orvalho", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://www.flickr.com/photos/vitor107/53486950998/" },
+          { src: "assets/galeria-alvaro-rio.webp", small: "assets/galeria-alvaro-rio-400.webp", alt: "Rio Zêzere e ponte junto à aldeia de Álvaro", caption: "O Zêzere à chegada a Álvaro", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://www.flickr.com/photos/vitor107/53769880913/" }
+        ]
+      },
+      vila: {
+        title: "Vila de Oleiros",
+        photos: [
+          { src: "assets/oleiros-vila.webp", small: "assets/oleiros-vila-400.webp", alt: "Jardim e espaço público no centro da vila de Oleiros", caption: "Centro da vila de Oleiros", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Oleiros_-_Portugal_(53371357271).jpg" },
+          { src: "assets/galeria-igreja-matriz.webp", small: "assets/galeria-igreja-matriz-400.webp", alt: "Fachada da Igreja Matriz de Oleiros", caption: "Igreja Matriz de Oleiros", credit: "Vitor Oliveira · CC BY-SA 2.0", url: "https://www.flickr.com/photos/vitor107/53309655932/" },
+          { src: "assets/praia-acude-pinto.webp", small: "assets/praia-acude-pinto-400.webp", alt: "Vista aérea do parque fluvial do Açude Pinto, próximo da vila", caption: "Da vila até ao Açude Pinto", credit: "Município de Oleiros", url: "https://cm-oleiros.pt/locais-visitar/praias-fluviais/" }
+        ]
+      }
+    };
+
+    function showGalleryImage(index) {
+      activeImageIndex = (index + activeGallery.length) % activeGallery.length;
+      const photo = activeGallery[activeImageIndex];
+      galleryImage.src = photo.src;
+      galleryImage.srcset = `${photo.small} 400w, ${photo.src} 800w`;
+      galleryImage.alt = photo.alt;
+      galleryDescription.textContent = photo.caption;
+      galleryCount.textContent = `${activeImageIndex + 1} / ${activeGallery.length}`;
+      galleryCredit.replaceChildren(document.createTextNode("Foto: "));
+      const creditLink = document.createElement("a");
+      creditLink.href = photo.url;
+      creditLink.target = "_blank";
+      creditLink.rel = "noopener noreferrer";
+      creditLink.textContent = photo.credit;
+      galleryCredit.append(creditLink);
+      galleryThumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
+        button.setAttribute("aria-current", String(buttonIndex === activeImageIndex));
+      });
+    }
+
+    function openGallery(name, trigger) {
+      const gallery = galleries[name];
+      activeGallery = gallery.photos;
+      galleryTrigger = trigger;
+      galleryTitle.textContent = gallery.title;
+      galleryThumbnails.replaceChildren();
+      activeGallery.forEach((photo, index) => {
+        const button = document.createElement("button");
+        button.className = "gallery-thumb";
+        button.type = "button";
+        button.setAttribute("aria-label", `Mostrar fotografia ${index + 1}: ${photo.caption}`);
+        const image = document.createElement("img");
+        image.src = photo.small;
+        image.alt = "";
+        image.width = 400;
+        image.height = 267;
+        const label = document.createElement("span");
+        label.textContent = `${index + 1}. ${photo.caption}`;
+        button.append(image, label);
+        button.addEventListener("click", () => showGalleryImage(index));
+        galleryThumbnails.append(button);
+      });
+      showGalleryImage(0);
+      galleryDialog.showModal();
+      document.documentElement.style.overflow = "hidden";
+    }
+
+    document.querySelectorAll("[data-gallery]").forEach((button) => {
+      button.addEventListener("click", () => openGallery(button.dataset.gallery, button));
+    });
+    galleryDialog.querySelector(".gallery-close").addEventListener("click", () => galleryDialog.close());
+    galleryDialog.querySelector(".gallery-previous").addEventListener("click", () => showGalleryImage(activeImageIndex - 1));
+    galleryDialog.querySelector(".gallery-next").addEventListener("click", () => showGalleryImage(activeImageIndex + 1));
+    galleryDialog.addEventListener("click", (event) => {
+      if (event.target === galleryDialog) galleryDialog.close();
+    });
+    galleryDialog.addEventListener("close", () => {
+      document.documentElement.style.removeProperty("overflow");
+      galleryTrigger?.focus();
+    });
+    galleryDialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showGalleryImage(activeImageIndex - 1);
+      if (event.key === "ArrowRight") showGalleryImage(activeImageIndex + 1);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        galleryDialog.close();
+      }
     });
 
     if (window.L) {
