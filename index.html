@@ -117,6 +117,21 @@
     .restaurant-card p { margin: 14px 0 20px; color: var(--muted); font: 0.88rem/1.55 Arial, sans-serif; }
     .restaurant-contact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; }
     .restaurant-note { margin: 20px 0 0; color: var(--muted); font: 0.78rem/1.5 Arial, sans-serif; }
+    .river-beaches { color: var(--white); background: var(--river); }
+    .river-beaches .section-label { color: #f7e2a8; }
+    .river-beaches h2 { color: var(--white); }
+    .beach-header { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: end; margin-bottom: 42px; }
+    .beach-header .section-copy { margin: 0; }
+    .beach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.25); }
+    .beach-card { min-height: 330px; display: flex; flex-direction: column; padding: 28px; background: #285c60; }
+    .beach-water { margin: 0 0 12px; color: #f7e2a8; font: 700 0.72rem/1.3 Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+    .beach-card h3 { margin: 0; font-size: 1.7rem; font-weight: 400; line-height: 1.15; }
+    .beach-card p { margin: 16px 0 20px; color: rgba(255,255,255,0.78); font: 0.9rem/1.6 Arial, sans-serif; }
+    .beach-features { margin: 0 0 24px; padding: 0; color: var(--white); font: 0.82rem/1.7 Arial, sans-serif; list-style: none; }
+    .beach-features li::before { content: "· "; color: #f7e2a8; }
+    .beach-card .text-link { margin-top: auto; color: var(--white); }
+    .source-note { margin: 18px 0 0; color: rgba(255,255,255,0.7); font: 0.72rem/1.5 Arial, sans-serif; }
+    .source-note a { text-underline-offset: 3px; }
     .local-life { background: var(--paper); }
     .local-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 70px; align-items: start; }
     .calendar-list { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -152,9 +167,9 @@
       .hero { min-height: 760px; }
       .hero::after { background: linear-gradient(0deg, rgba(11,31,23,0.92), rgba(11,31,23,0.18)); }
       .hero-content { padding-bottom: 64px; }
-      .intro-grid, .stay-layout, .story-grid, .territory-grid, .flavour-intro, .local-grid, .restaurant-header { grid-template-columns: 1fr; gap: 38px; }
+      .intro-grid, .stay-layout, .story-grid, .territory-grid, .flavour-intro, .local-grid, .restaurant-header, .beach-header { grid-template-columns: 1fr; gap: 38px; }
       .place-grid { grid-template-columns: 1fr 1fr; }
-      .food-grid, .restaurant-grid, .link-grid { grid-template-columns: 1fr 1fr; }
+      .food-grid, .restaurant-grid, .beach-grid, .link-grid { grid-template-columns: 1fr 1fr; }
       .useful-header { display: block; }
       .useful-header .section-copy { margin-top: 24px; }
       .section { padding: 72px 0; }
@@ -164,7 +179,7 @@
       .hero { min-height: 700px; }
       h1 { font-size: clamp(3.6rem, 19vw, 5.8rem); }
       .hero-actions { flex-direction: column; align-items: stretch; }
-      .experiences, .food-grid, .restaurant-grid, .place-grid, .link-grid { grid-template-columns: 1fr; }
+      .experiences, .food-grid, .restaurant-grid, .beach-grid, .place-grid, .link-grid { grid-template-columns: 1fr; }
       .food-content p { min-height: 0; }
       .footer-layout { flex-direction: column; }
       .photo-credit { right: 10px; bottom: 8px; max-width: 80%; text-align: right; }
@@ -333,14 +348,17 @@
     <section class="section local-life" id="cultura">
       <div class="local-grid shell">
         <div>
-          <p class="section-label">Cultura e mercados</p>
-          <h2>Encontrar a comunidade</h2>
-          <p class="section-copy">O artesanato, os produtos agroalimentares, a música popular e as festas locais são uma porta de entrada para a vida do concelho. As datas variam, por isso convém consultar sempre a agenda municipal.</p>
+          <p class="section-label">Feiras e romarias</p>
+          <h2>O calendário da terra</h2>
+          <p class="section-copy">As festas religiosas e populares concentram-se sobretudo no verão, mas o calendário começa na Semana Santa. As datas móveis devem ser confirmadas antes da visita.</p>
           <div class="calendar-list">
-            <div class="calendar-item"><strong>Feira do Pinhal</strong><span>Certame dedicado ao artesanato, à produção agroalimentar e à animação local.</span></div>
-            <div class="calendar-item"><strong>Mostra dos Frutos de Outono</strong><span>Produtos endógenos, gastronomia e artesanato reunidos num evento sazonal.</span></div>
-            <div class="calendar-item"><strong>Mercado Municipal</strong><span>Um ponto local de comércio; confirme dias, horários e bancas junto do Município.</span></div>
+            <div class="calendar-item"><strong>Semana Santa</strong><span>Inclui a Procissão dos Faragéus, na Quinta-feira Santa, e o Enterro do Senhor, na Sexta-feira Santa.</span></div>
+            <div class="calendar-item"><strong>Senhora da Saúde · Rabaças</strong><span>Romaria no Santuário Mariano de Rabaças, no segundo domingo depois da Páscoa.</span></div>
+            <div class="calendar-item"><strong>Santa Margarida · Oleiros</strong><span>Festa no domingo mais próximo de 20 de julho, no recinto de festas da vila.</span></div>
+            <div class="calendar-item"><strong>Feriado Municipal</strong><span>Segunda-feira seguinte ao segundo domingo de agosto, em plena época festiva do concelho.</span></div>
+            <div class="calendar-item"><strong>Feira do Pinhal e Mostra de Outono</strong><span>Artesanato, produção agroalimentar, gastronomia e animação; programa e datas publicados pelo Município.</span></div>
           </div>
+          <p class="restaurant-note"><a href="https://cm-oleiros.pt/as-feiras-e-romarias/" target="_blank" rel="noopener noreferrer">Consultar todas as feiras, romarias e datas oficiais ↗</a></p>
         </div>
         <aside class="eat-panel" aria-labelledby="eat-title">
           <p class="section-label">Onde comer</p>
@@ -348,6 +366,42 @@
            <p>O diretório municipal inclui ainda restaurantes, churrasqueiras e cafés noutras localidades. Consulte a lista completa e confirme antecipadamente horários e reservas.</p>
            <a class="button" href="https://cm-oleiros.pt/onde-comer/" target="_blank" rel="noopener noreferrer">Ver lista completa ↗</a>
         </aside>
+      </div>
+    </section>
+
+    <section class="section river-beaches" id="praias">
+      <div class="shell">
+        <div class="beach-header">
+          <div>
+            <p class="section-label">Verão junto à água</p>
+            <h2>Três praias fluviais</h2>
+          </div>
+          <p class="section-copy">Da ribeira de Oleiros ao rio Zêzere, o concelho oferece três zonas balneares com vigilância durante a época oficial. Confirme sempre horários, qualidade da água e serviços antes da deslocação.</p>
+        </div>
+        <div class="beach-grid">
+          <article class="beach-card">
+            <p class="beach-water">Ribeira de Oleiros</p>
+            <h3>Açude Pinto</h3>
+            <p>Próxima da vila, combina água corrente, relvados e sombra com duas piscinas de profundidades diferentes.</p>
+            <ul class="beach-features"><li>Bar e esplanada</li><li>Parque infantil e merendas</li><li>Balneários e estacionamento</li><li>Praia acessível</li></ul>
+            <a class="text-link" href="https://www.google.com/maps?q=39.921239,-7.892097" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+          </article>
+          <article class="beach-card">
+            <p class="beach-water">Rio Zêzere</p>
+            <h3>Praia de Álvaro</h3>
+            <p>Instalada no Zêzere, junto à Aldeia do Xisto, tem piscinas flutuantes para adultos e crianças.</p>
+            <ul class="beach-features"><li>Parque de areia e infantil</li><li>Zona de merendas</li><li>Bar e balneários</li><li>Vigilância sazonal</li></ul>
+            <a class="text-link" href="https://www.google.com/maps?q=39.977647,-7.960611" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+          </article>
+          <article class="beach-card">
+            <p class="beach-water">Rio Zêzere</p>
+            <h3>Praia de Cambas</h3>
+            <p>Na margem direita do rio, fica resguardada pelas serras e por uma paisagem de pinhal e árvores ribeirinhas.</p>
+            <ul class="beach-features"><li>Zona arborizada</li><li>Churrasqueira</li><li>Bar e balneários</li><li>Vigilância sazonal</li></ul>
+            <a class="text-link" href="https://www.google.com/maps?q=40.012667,-7.847183" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+          </article>
+        </div>
+        <p class="source-note">Informação resumida a partir do <a href="https://cm-oleiros.pt/locais-visitar/praias-fluviais/" target="_blank" rel="noopener noreferrer">guia oficial de praias fluviais do Município de Oleiros</a>. Os horários publicados na fonte consultada referem-se à época balnear de 2024 e não foram reproduzidos como atuais.</p>
       </div>
     </section>
 
@@ -414,7 +468,8 @@
         <div class="link-grid">
           <a class="useful-link" href="https://cm-oleiros.pt/" target="_blank" rel="noopener noreferrer"><strong>Câmara Municipal de Oleiros ↗</strong><span>Serviços, notícias e informação do concelho</span></a>
           <a class="useful-link" href="https://cm-oleiros.pt/locais-visitar/" target="_blank" rel="noopener noreferrer"><strong>Pontos de interesse ↗</strong><span>Roteiros e sugestões do Município</span></a>
-          <a class="useful-link" href="https://cm-oleiros.pt/praias-fluviais/" target="_blank" rel="noopener noreferrer"><strong>Praias fluviais ↗</strong><span>Locais e informação balnear</span></a>
+          <a class="useful-link" href="https://cm-oleiros.pt/locais-visitar/praias-fluviais/" target="_blank" rel="noopener noreferrer"><strong>Praias fluviais ↗</strong><span>Locais e informação balnear</span></a>
+          <a class="useful-link" href="https://cm-oleiros.pt/as-feiras-e-romarias/" target="_blank" rel="noopener noreferrer"><strong>Feiras e romarias ↗</strong><span>Calendário religioso e popular do concelho</span></a>
           <a class="useful-link" href="https://cm-oleiros.pt/eventos/" target="_blank" rel="noopener noreferrer"><strong>Agenda cultural ↗</strong><span>Eventos e programação atualizada</span></a>
           <a class="useful-link" href="https://cm-oleiros.pt/feira-do-pinhal/" target="_blank" rel="noopener noreferrer"><strong>Feira do Pinhal ↗</strong><span>Programa e informação do certame</span></a>
           <a class="useful-link" href="https://www.visitportugal.com/pt-pt/content/oleiros" target="_blank" rel="noopener noreferrer"><strong>Visit Portugal ↗</strong><span>Enquadramento turístico de Oleiros</span></a>
