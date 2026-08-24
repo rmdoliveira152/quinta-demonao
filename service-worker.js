@@ -1,4 +1,4 @@
-const CACHE_NAME = "quinta-demonao-v3";
+const CACHE_NAME = "quinta-demonao-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,31 @@ const CORE_ASSETS = [
   "./assets/galeria-orvalho-serra.webp",
   "./assets/galeria-orvalho-aldeia.webp",
   "./assets/galeria-alvaro-rio.webp",
-  "./assets/galeria-igreja-matriz.webp"
+  "./assets/galeria-igreja-matriz.webp",
+  "./assets/galeria-serra-miradouro.webp",
+  "./assets/galeria-serra-miradouro-400.webp",
+  "./assets/galeria-serra-passadicos-vista.webp",
+  "./assets/galeria-serra-passadicos-vista-400.webp",
+  "./assets/galeria-serra-passadicos-bosque.webp",
+  "./assets/galeria-serra-passadicos-bosque-400.webp",
+  "./assets/galeria-praia-acude-ponte.webp",
+  "./assets/galeria-praia-acude-ponte-400.webp",
+  "./assets/galeria-praia-cambas-parque.webp",
+  "./assets/galeria-praia-cambas-parque-400.webp",
+  "./assets/galeria-praia-cambas-rio.webp",
+  "./assets/galeria-praia-cambas-rio-400.webp",
+  "./assets/galeria-aldeia-alvaro-misericordia.webp",
+  "./assets/galeria-aldeia-alvaro-misericordia-400.webp",
+  "./assets/galeria-aldeia-alvaro-casario.webp",
+  "./assets/galeria-aldeia-alvaro-casario-400.webp",
+  "./assets/galeria-aldeia-orvalho-vista.webp",
+  "./assets/galeria-aldeia-orvalho-vista-400.webp",
+  "./assets/galeria-vila-santa-margarida.webp",
+  "./assets/galeria-vila-santa-margarida-400.webp",
+  "./assets/galeria-vila-antonio-andrade.webp",
+  "./assets/galeria-vila-antonio-andrade-400.webp",
+  "./assets/galeria-vila-jardim.webp",
+  "./assets/galeria-vila-jardim-400.webp"
 ];
 
 self.addEventListener("install", (event) => {
