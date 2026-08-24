@@ -123,7 +123,9 @@
     .beach-header { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: end; margin-bottom: 42px; }
     .beach-header .section-copy { margin: 0; }
     .beach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.25); }
-    .beach-card { min-height: 330px; display: flex; flex-direction: column; padding: 28px; background: #285c60; }
+    .beach-card { min-height: 530px; display: flex; flex-direction: column; overflow: hidden; background: #285c60; }
+    .beach-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .beach-content { flex: 1; display: flex; flex-direction: column; padding: 28px; }
     .beach-water { margin: 0 0 12px; color: #f7e2a8; font: 700 0.72rem/1.3 Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
     .beach-card h3 { margin: 0; font-size: 1.7rem; font-weight: 400; line-height: 1.15; }
     .beach-card p { margin: 16px 0 20px; color: rgba(255,255,255,0.78); font: 0.9rem/1.6 Arial, sans-serif; }
@@ -380,28 +382,37 @@
         </div>
         <div class="beach-grid">
           <article class="beach-card">
-            <p class="beach-water">Ribeira de Oleiros</p>
-            <h3>Açude Pinto</h3>
-            <p>Próxima da vila, combina água corrente, relvados e sombra com duas piscinas de profundidades diferentes.</p>
-            <ul class="beach-features"><li>Bar e esplanada</li><li>Parque infantil e merendas</li><li>Balneários e estacionamento</li><li>Praia acessível</li></ul>
-            <a class="text-link" href="https://www.google.com/maps?q=39.921239,-7.892097" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+            <img src="assets/praia-acude-pinto.jpg" alt="Vista aérea da Praia Fluvial do Açude Pinto, com piscinas, relvado e zona de apoio" loading="lazy" width="1920" height="1080">
+            <div class="beach-content">
+              <p class="beach-water">Ribeira de Oleiros</p>
+              <h3>Açude Pinto</h3>
+              <p>Próxima da vila, combina água corrente, relvados e sombra com duas piscinas de profundidades diferentes.</p>
+              <ul class="beach-features"><li>Bar e esplanada</li><li>Parque infantil e merendas</li><li>Balneários e estacionamento</li><li>Praia acessível</li></ul>
+              <a class="text-link" href="https://www.google.com/maps?q=39.921239,-7.892097" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+            </div>
           </article>
           <article class="beach-card">
-            <p class="beach-water">Rio Zêzere</p>
-            <h3>Praia de Álvaro</h3>
-            <p>Instalada no Zêzere, junto à Aldeia do Xisto, tem piscinas flutuantes para adultos e crianças.</p>
-            <ul class="beach-features"><li>Parque de areia e infantil</li><li>Zona de merendas</li><li>Bar e balneários</li><li>Vigilância sazonal</li></ul>
-            <a class="text-link" href="https://www.google.com/maps?q=39.977647,-7.960611" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+            <img src="assets/praia-alvaro.jpg" alt="Praia Fluvial de Álvaro no rio Zêzere, com piscinas flutuantes entre as encostas" loading="lazy" width="1920" height="960">
+            <div class="beach-content">
+              <p class="beach-water">Rio Zêzere</p>
+              <h3>Praia de Álvaro</h3>
+              <p>Instalada no Zêzere, junto à Aldeia do Xisto, tem piscinas flutuantes para adultos e crianças.</p>
+              <ul class="beach-features"><li>Parque de areia e infantil</li><li>Zona de merendas</li><li>Bar e balneários</li><li>Vigilância sazonal</li></ul>
+              <a class="text-link" href="https://www.google.com/maps?q=39.977647,-7.960611" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+            </div>
           </article>
           <article class="beach-card">
-            <p class="beach-water">Rio Zêzere</p>
-            <h3>Praia de Cambas</h3>
-            <p>Na margem direita do rio, fica resguardada pelas serras e por uma paisagem de pinhal e árvores ribeirinhas.</p>
-            <ul class="beach-features"><li>Zona arborizada</li><li>Churrasqueira</li><li>Bar e balneários</li><li>Vigilância sazonal</li></ul>
-            <a class="text-link" href="https://www.google.com/maps?q=40.012667,-7.847183" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+            <img src="assets/praia-cambas.jpg" alt="Margem verde e arborizada da Praia Fluvial de Cambas junto ao rio Zêzere" loading="lazy" width="1920" height="1280">
+            <div class="beach-content">
+              <p class="beach-water">Rio Zêzere</p>
+              <h3>Praia de Cambas</h3>
+              <p>Na margem direita do rio, fica resguardada pelas serras e por uma paisagem de pinhal e árvores ribeirinhas.</p>
+              <ul class="beach-features"><li>Zona arborizada</li><li>Churrasqueira</li><li>Bar e balneários</li><li>Vigilância sazonal</li></ul>
+              <a class="text-link" href="https://www.google.com/maps?q=40.012667,-7.847183" target="_blank" rel="noopener noreferrer">Abrir localização ↗</a>
+            </div>
           </article>
         </div>
-        <p class="source-note">Informação resumida a partir do <a href="https://cm-oleiros.pt/locais-visitar/praias-fluviais/" target="_blank" rel="noopener noreferrer">guia oficial de praias fluviais do Município de Oleiros</a>. Os horários publicados na fonte consultada referem-se à época balnear de 2024 e não foram reproduzidos como atuais.</p>
+        <p class="source-note">Fotografias e informação resumida a partir do <a href="https://cm-oleiros.pt/locais-visitar/praias-fluviais/" target="_blank" rel="noopener noreferrer">guia oficial de praias fluviais do Município de Oleiros</a>. Os horários publicados na fonte consultada referem-se à época balnear de 2024 e não foram reproduzidos como atuais.</p>
       </div>
     </section>
 
