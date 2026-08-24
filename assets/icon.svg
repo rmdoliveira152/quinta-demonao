@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Quinta Demonão</title>
+  <rect width="512" height="512" fill="#18372a"/>
+  <path d="M104 350c52-106 111-174 176-206 45-22 88-25 128-10-10 60-35 111-76 151-51 50-118 76-200 77" fill="none" stroke="#d3a652" stroke-width="28" stroke-linecap="round"/>
+  <path d="M142 350c58-62 124-112 198-151" fill="none" stroke="#f7f3e9" stroke-width="18" stroke-linecap="round"/>
+</svg>

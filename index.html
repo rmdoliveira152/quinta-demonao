@@ -5,12 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Quinta Demonão, projeto de hospedagem rural em Rouco de Cima, com um guia de natureza, cultura e gastronomia de Oleiros.">
   <meta name="theme-color" content="#18372a">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://quintademonao.pt/">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta property="og:title" content="Quinta Demonão | Oleiros">
   <meta property="og:description" content="Um futuro refúgio rural entre a serra, a água e as histórias que atravessam o Atlântico.">
   <meta property="og:image" content="https://quintademonao.pt/assets/oleiros-paisagem.jpg">
+  <meta property="og:image:alt" content="Paisagem verde do concelho de Oleiros">
+  <meta property="og:url" content="https://quintademonao.pt/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Quinta Demonão">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quinta Demonão | Oleiros">
+  <meta name="twitter:description" content="Projeto de hospedagem rural e guia de natureza, cultura e gastronomia de Oleiros.">
+  <meta name="twitter:image" content="https://quintademonao.pt/assets/oleiros-paisagem.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <title>Quinta Demonão | Descobrir Oleiros</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Quinta Demonão",
+      "url": "https://quintademonao.pt/",
+      "description": "Projeto de hospedagem rural em Rouco de Cima e guia de natureza, cultura e gastronomia de Oleiros.",
+      "inLanguage": "pt-PT",
+      "about": {
+        "@type": "Place",
+        "name": "Oleiros, Castelo Branco, Portugal"
+      }
+    }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -38,6 +65,14 @@
     .nav-links { display: flex; gap: 26px; }
     .nav-links a { font: 700 0.76rem/1.2 Arial, sans-serif; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase; }
     .nav-links a:hover, .nav-links a:focus-visible { color: #f5cf7a; }
+    .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0; color: var(--white); border: 1px solid rgba(255,255,255,0.5); background: transparent; cursor: pointer; }
+    .menu-icon, .menu-icon::before, .menu-icon::after { width: 20px; height: 2px; display: block; position: relative; background: currentColor; transition: transform 180ms ease, opacity 180ms ease; }
+    .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+    .menu-icon::before { top: -6px; }
+    .menu-icon::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+    .menu-toggle[aria-expanded="true"] .menu-icon::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-icon::after { top: 0; transform: rotate(-45deg); }
     .hero { min-height: min(820px, 92vh); display: grid; align-items: end; position: relative; isolation: isolate; overflow: hidden; color: var(--white); background: var(--forest-deep); }
     .hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url("assets/oleiros-paisagem.jpg") center 48% / cover no-repeat; animation: reveal-image 1.2s ease-out both; }
     .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(11,31,23,0.9) 0%, rgba(11,31,23,0.58) 50%, rgba(11,31,23,0.12) 100%), linear-gradient(0deg, rgba(11,31,23,0.82), transparent 55%); }
@@ -134,6 +169,19 @@
     .beach-card .text-link { margin-top: auto; color: var(--white); }
     .source-note { margin: 18px 0 0; color: rgba(255,255,255,0.7); font: 0.72rem/1.5 Arial, sans-serif; }
     .source-note a { text-underline-offset: 3px; }
+    .map-section { background: var(--white); }
+    .map-header { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: end; margin-bottom: 38px; }
+    .map-header .section-copy { margin: 0; }
+    .map-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.4fr); min-height: 520px; border: 1px solid var(--line); }
+    #tourism-map { min-height: 520px; background: #dce5dc; }
+    .map-places { display: flex; flex-direction: column; padding: 26px; background: var(--paper); }
+    .map-places h3 { margin: 0 0 18px; color: var(--forest); font-size: 1.5rem; font-weight: 400; }
+    .map-places a { display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; color: var(--forest); border-top: 1px solid var(--line); font: 700 0.8rem/1.4 Arial, sans-serif; text-decoration: none; }
+    .map-places a:hover, .map-places a:focus-visible { color: var(--brick); }
+    .map-note { margin: auto 0 0; padding-top: 24px; color: var(--muted); font: 0.75rem/1.5 Arial, sans-serif; }
+    .map-marker { width: 20px !important; height: 20px !important; margin: -10px 0 0 -10px !important; border: 3px solid var(--white); border-radius: 50%; background: var(--brick); box-shadow: 0 2px 8px rgba(16,38,29,0.45); }
+    .leaflet-popup-content { font-family: Arial, sans-serif; line-height: 1.45; }
+    .leaflet-popup-content strong { color: var(--forest); }
     .local-life { background: var(--paper); }
     .local-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 70px; align-items: start; }
     .calendar-list { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -165,11 +213,17 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero::before { animation: none; } }
     @media (max-width: 820px) {
       .nav { min-height: 68px; }
-      .nav-links a:not(:last-child) { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 68px; right: 20px; left: 20px; flex-direction: column; gap: 0; padding: 10px 20px; color: var(--forest-deep); border: 1px solid var(--line); background: var(--white); box-shadow: 0 16px 36px rgba(16,38,29,0.18); }
+      .nav-links[data-open] { display: flex; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-links a:hover, .nav-links a:focus-visible { color: var(--brick); }
       .hero { min-height: 760px; }
       .hero::after { background: linear-gradient(0deg, rgba(11,31,23,0.92), rgba(11,31,23,0.18)); }
       .hero-content { padding-bottom: 64px; }
-      .intro-grid, .stay-layout, .story-grid, .territory-grid, .flavour-intro, .local-grid, .restaurant-header, .beach-header { grid-template-columns: 1fr; gap: 38px; }
+      .intro-grid, .stay-layout, .story-grid, .territory-grid, .flavour-intro, .local-grid, .restaurant-header, .beach-header, .map-header { grid-template-columns: 1fr; gap: 38px; }
+      .map-layout { grid-template-columns: 1fr; }
       .place-grid { grid-template-columns: 1fr 1fr; }
       .food-grid, .restaurant-grid, .beach-grid, .link-grid { grid-template-columns: 1fr 1fr; }
       .useful-header { display: block; }
@@ -185,6 +239,7 @@
       .food-content p { min-height: 0; }
       .footer-layout { flex-direction: column; }
       .photo-credit { right: 10px; bottom: 8px; max-width: 80%; text-align: right; }
+      #tourism-map { min-height: 420px; }
     }
   </style>
 </head>
@@ -192,11 +247,15 @@
   <header class="site-header">
     <nav class="nav shell" aria-label="Navegação principal">
       <a class="brand" href="#inicio">Quinta Demonão</a>
-      <div class="nav-links">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
         <a href="#quinta">A quinta</a>
         <a href="#historia">A história</a>
         <a href="#descobrir">Descobrir</a>
         <a href="#restaurantes">Onde comer</a>
+        <a href="#mapa">Mapa</a>
         <a href="#links">Links úteis</a>
       </div>
     </nav>
@@ -277,7 +336,7 @@
         <h2 id="places-title">Paisagens para guardar</h2>
         <div class="place-grid">
           <article class="place-card">
-            <img src="assets/passadicos-orvalho.jpg" alt="Trilho rochoso e paisagem da serra nos Passadiços do Orvalho" loading="lazy" width="1024" height="683">
+            <picture><source type="image/webp" srcset="assets/passadicos-orvalho-400.webp 400w, assets/passadicos-orvalho.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/passadicos-orvalho.jpg" alt="Trilho rochoso e paisagem da serra nos Passadiços do Orvalho" loading="lazy" decoding="async" width="1024" height="683"></picture>
             <div class="place-content">
               <p class="place-meta">Orvalho · Natureza</p>
               <h3>Passadiços e Fraga de Água d’Alta</h3>
@@ -286,7 +345,7 @@
             </div>
           </article>
           <article class="place-card">
-            <img src="assets/aldeia-alvaro.jpg" alt="Vista aérea da aldeia de Álvaro junto ao rio Zêzere" loading="lazy" width="1024" height="683">
+            <picture><source type="image/webp" srcset="assets/aldeia-alvaro-400.webp 400w, assets/aldeia-alvaro.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/aldeia-alvaro.jpg" alt="Vista aérea da aldeia de Álvaro junto ao rio Zêzere" loading="lazy" decoding="async" width="1024" height="683"></picture>
             <div class="place-content">
               <p class="place-meta">Álvaro · Aldeia do Xisto</p>
               <h3>Entre casario e rio</h3>
@@ -295,7 +354,7 @@
             </div>
           </article>
           <article class="place-card">
-            <img src="assets/oleiros-vila.jpg" alt="Jardim e espaço público no centro da vila de Oleiros" loading="lazy" width="1024" height="683">
+            <picture><source type="image/webp" srcset="assets/oleiros-vila-400.webp 400w, assets/oleiros-vila.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/oleiros-vila.jpg" alt="Jardim e espaço público no centro da vila de Oleiros" loading="lazy" decoding="async" width="1024" height="683"></picture>
             <div class="place-content">
               <p class="place-meta">Oleiros · Património</p>
               <h3>Uma vila para percorrer a pé</h3>
@@ -319,7 +378,7 @@
         </div>
           <div class="food-grid">
             <article class="food-card">
-              <img src="assets/cabrito-estonado.jpg" alt="Cabrito estonado assado com batatas e acompanhamento" loading="lazy" width="800" height="500">
+              <picture><source type="image/webp" srcset="assets/cabrito-estonado-400.webp 400w, assets/cabrito-estonado.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/cabrito-estonado.jpg" alt="Cabrito estonado assado com batatas e acompanhamento" loading="lazy" decoding="async" width="800" height="500"></picture>
               <div class="food-content">
                 <strong>Cabrito estonado</strong>
                 <p>Prato exclusivo de Oleiros: o cabrito é estonado, conserva a pele e assa em forno de lenha para ficar estaladiço.</p>
@@ -335,7 +394,7 @@
               </div>
             </article>
             <article class="food-card">
-              <img src="assets/vinho-callum.jpg" alt="Copo de vinho Callum junto a uvas brancas e uma videira" loading="lazy" width="900" height="400">
+              <picture><source type="image/webp" srcset="assets/vinho-callum-400.webp 400w, assets/vinho-callum.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/vinho-callum.jpg" alt="Copo de vinho Callum junto a uvas brancas e uma videira" loading="lazy" decoding="async" width="900" height="400"></picture>
               <div class="food-content">
                 <strong>Vinho Callum</strong>
                 <p>Vinho branco histórico, leve e de baixo teor alcoólico, produzido a partir de uma casta preservada em Oleiros.</p>
@@ -382,7 +441,7 @@
         </div>
         <div class="beach-grid">
           <article class="beach-card">
-            <img src="assets/praia-acude-pinto.jpg" alt="Vista aérea da Praia Fluvial do Açude Pinto, com piscinas, relvado e zona de apoio" loading="lazy" width="1920" height="1080">
+            <picture><source type="image/webp" srcset="assets/praia-acude-pinto-400.webp 400w, assets/praia-acude-pinto.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/praia-acude-pinto.jpg" alt="Vista aérea da Praia Fluvial do Açude Pinto, com piscinas, relvado e zona de apoio" loading="lazy" decoding="async" width="1920" height="1080"></picture>
             <div class="beach-content">
               <p class="beach-water">Ribeira de Oleiros</p>
               <h3>Açude Pinto</h3>
@@ -392,7 +451,7 @@
             </div>
           </article>
           <article class="beach-card">
-            <img src="assets/praia-alvaro.jpg" alt="Praia Fluvial de Álvaro no rio Zêzere, com piscinas flutuantes entre as encostas" loading="lazy" width="1920" height="960">
+            <picture><source type="image/webp" srcset="assets/praia-alvaro-400.webp 400w, assets/praia-alvaro.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/praia-alvaro.jpg" alt="Praia Fluvial de Álvaro no rio Zêzere, com piscinas flutuantes entre as encostas" loading="lazy" decoding="async" width="1920" height="960"></picture>
             <div class="beach-content">
               <p class="beach-water">Rio Zêzere</p>
               <h3>Praia de Álvaro</h3>
@@ -402,7 +461,7 @@
             </div>
           </article>
           <article class="beach-card">
-            <img src="assets/praia-cambas.jpg" alt="Margem verde e arborizada da Praia Fluvial de Cambas junto ao rio Zêzere" loading="lazy" width="1920" height="1280">
+            <picture><source type="image/webp" srcset="assets/praia-cambas-400.webp 400w, assets/praia-cambas.webp 800w" sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 820px) 50vw, 380px"><img src="assets/praia-cambas.jpg" alt="Margem verde e arborizada da Praia Fluvial de Cambas junto ao rio Zêzere" loading="lazy" decoding="async" width="1920" height="1280"></picture>
             <div class="beach-content">
               <p class="beach-water">Rio Zêzere</p>
               <h3>Praia de Cambas</h3>
@@ -413,6 +472,30 @@
           </article>
         </div>
         <p class="source-note">Fotografias e informação resumida a partir do <a href="https://cm-oleiros.pt/locais-visitar/praias-fluviais/" target="_blank" rel="noopener noreferrer">guia oficial de praias fluviais do Município de Oleiros</a>. Os horários publicados na fonte consultada referem-se à época balnear de 2024 e não foram reproduzidos como atuais.</p>
+      </div>
+    </section>
+
+    <section class="section map-section" id="mapa" aria-labelledby="map-title">
+      <div class="shell">
+        <div class="map-header">
+          <div>
+            <p class="section-label">Orientar a visita</p>
+            <h2 id="map-title">Mapa de Oleiros</h2>
+          </div>
+          <p class="section-copy">Explore a vila, Álvaro e as praias fluviais referidas neste guia. Por privacidade, a localização exata da Quinta Demonão não é apresentada.</p>
+        </div>
+        <div class="map-layout">
+          <section id="tourism-map" aria-label="Mapa interativo de pontos turísticos de Oleiros"></section>
+          <div class="map-places">
+            <h3>Locais assinalados</h3>
+            <a href="https://www.openstreetmap.org/?mlat=39.9188881&mlon=-7.9140055#map=15/39.9188881/-7.9140055" target="_blank" rel="noopener noreferrer"><span>Vila de Oleiros</span><span>↗</span></a>
+            <a href="https://www.openstreetmap.org/?mlat=39.9755368&mlon=-7.9653493#map=15/39.9755368/-7.9653493" target="_blank" rel="noopener noreferrer"><span>Aldeia de Álvaro</span><span>↗</span></a>
+            <a href="https://www.openstreetmap.org/?mlat=39.921239&mlon=-7.892097#map=16/39.921239/-7.892097" target="_blank" rel="noopener noreferrer"><span>Praia do Açude Pinto</span><span>↗</span></a>
+            <a href="https://www.openstreetmap.org/?mlat=39.977647&mlon=-7.960611#map=16/39.977647/-7.960611" target="_blank" rel="noopener noreferrer"><span>Praia de Álvaro</span><span>↗</span></a>
+            <a href="https://www.openstreetmap.org/?mlat=40.012667&mlon=-7.847183#map=16/40.012667/-7.847183" target="_blank" rel="noopener noreferrer"><span>Praia de Cambas</span><span>↗</span></a>
+            <p class="map-note">Mapa: © contribuidores do OpenStreetMap. Os pontos servem para orientação e devem ser confirmados antes da deslocação.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -507,5 +590,60 @@
       <p>Projeto de hospedagem rural em desenvolvimento</p>
     </div>
   </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    function closeMenu() {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+      navLinks.removeAttribute("data-open");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+      navLinks.toggleAttribute("data-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    if (window.L) {
+      const map = L.map("tourism-map", { scrollWheelZoom: false });
+      const markerIcon = L.divIcon({ className: "map-marker", iconSize: [20, 20], iconAnchor: [10, 10] });
+      const places = [
+        { name: "Vila de Oleiros", coords: [39.9188881, -7.9140055] },
+        { name: "Aldeia de Álvaro", coords: [39.9755368, -7.9653493] },
+        { name: "Praia do Açude Pinto", coords: [39.921239, -7.892097] },
+        { name: "Praia de Álvaro", coords: [39.977647, -7.960611] },
+        { name: "Praia de Cambas", coords: [40.012667, -7.847183] }
+      ];
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+
+      places.forEach((place) => {
+        L.marker(place.coords, { icon: markerIcon, title: place.name, alt: place.name }).addTo(map).bindPopup(`<strong>${place.name}</strong>`);
+      });
+
+      map.fitBounds(places.map((place) => place.coords), { padding: [32, 32] });
+    } else {
+      document.querySelector("#tourism-map").innerHTML = "<p>O mapa interativo não está disponível. Use a lista de locais para abrir cada ponto no OpenStreetMap.</p>";
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js"));
+    }
+  </script>
 </body>
 </html>
